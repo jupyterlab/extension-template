@@ -18,7 +18,11 @@ const plugin: JupyterFrontEndPlugin<void> = {
   autoStart: true,{% if kind.lower() == 'theme' %}
   requires: [IThemeManager],{% endif %}{% if has_settings %}
   optional: [ISettingRegistry],{% endif %}
-  activate: (app: JupyterFrontEnd{% if kind.lower() == 'theme' %}, manager: IThemeManager{% endif %}{% if has_settings %}, settingRegistry: ISettingRegistry | null{% endif %}) => {
+  activate: ({% if has_settings %}
+    app: JupyterFrontEnd,{% if kind.lower() == 'theme' %}
+    manager: IThemeManager,{% endif %}
+    settingRegistry: ISettingRegistry | null
+  {% else %}app: JupyterFrontEnd{% if kind.lower() == 'theme' %}, manager: IThemeManager{% endif %}{% endif %}) => {
     console.log('JupyterLab extension {{ labextension_name }} is activated!');{% if kind.lower() == 'theme' %}
     const style = '{{ labextension_name }}/index.css';
 
@@ -87,8 +91,7 @@ export class OutputWidget extends Widget implements IRenderMime.IRenderer {
    */
   renderModel(model: IRenderMime.IMimeModel): Promise<void> {
     {% if data_format == 'json' %}const data = model.data[this._mimeType] as JSONObject;
-    this.node.textContent = JSON.stringify(data);
-    {% else %}const data = model.data[this._mimeType] as string;
+    this.node.textContent = JSON.stringify(data);{% else %}const data = model.data[this._mimeType] as string;
     this.node.textContent = data.slice(0, 16384);{% endif %}
     return Promise.resolve();
   }
