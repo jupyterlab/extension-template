@@ -91,8 +91,7 @@ export class OutputWidget extends Widget implements IRenderMime.IRenderer {
    */
   renderModel(model: IRenderMime.IMimeModel): Promise<void> {
     {% if data_format == 'json' %}const data = model.data[this._mimeType] as JSONObject;
-    this.node.textContent = JSON.stringify(data);
-    {% else %}const data = model.data[this._mimeType] as string;
+    this.node.textContent = JSON.stringify(data);{% else %}const data = model.data[this._mimeType] as string;
     this.node.textContent = data.slice(0, 16384);{% endif %}
     return Promise.resolve();
   }
