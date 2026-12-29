@@ -3,7 +3,6 @@
 [![Github Actions Status]({{ repository|trim('/') }}/workflows/Build/badge.svg)]({{ repository|trim('/') }}/actions/workflows/build.yml)
 {% if has_binder -%}
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/{{ repository|replace("https://github.com/", "") }}/main?urlpath=lab)
-
 {% endif %}
 {{ project_short_description }}
 {% if kind.lower() == 'frontend-and-server' %}
