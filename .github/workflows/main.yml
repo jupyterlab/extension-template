@@ -188,8 +188,6 @@ jobs:
           pushd myextension
           pip install jupyter-builder setuptools
           YARN_ENABLE_IMMUTABLE_INSTALLS=false jlpm
-          # It is not easily possible to get this version compatible with linter rules
-          jlpm lint
           jlpm lint:check
           pip install -e .
           jupyter-builder develop . --overwrite

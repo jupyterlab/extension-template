@@ -18,7 +18,11 @@ const plugin: JupyterFrontEndPlugin<void> = {
   autoStart: true,{% if kind.lower() == 'theme' %}
   requires: [IThemeManager],{% endif %}{% if has_settings %}
   optional: [ISettingRegistry],{% endif %}
-  activate: (app: JupyterFrontEnd{% if kind.lower() == 'theme' %}, manager: IThemeManager{% endif %}{% if has_settings %}, settingRegistry: ISettingRegistry | null{% endif %}) => {
+  activate: ({% if has_settings %}
+    app: JupyterFrontEnd,{% if kind.lower() == 'theme' %}
+    manager: IThemeManager,{% endif %}
+    settingRegistry: ISettingRegistry | null
+  {% else %}app: JupyterFrontEnd{% if kind.lower() == 'theme' %}, manager: IThemeManager{% endif %}{% endif %}) => {
     console.log('JupyterLab extension {{ labextension_name }} is activated!');{% if kind.lower() == 'theme' %}
     const style = '{{ labextension_name }}/index.css';
 
