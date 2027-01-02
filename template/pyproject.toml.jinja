@@ -32,7 +32,7 @@ dynamic = ["version", "description", "authors", "urls", "keywords"]
 [project.optional-dependencies]
 dev = [
     "jupyterlab>=4",
-    "jupyter-builder>=1.2.0",
+    "jupyter-builder>=1.2.0,<2",
 ]{% if test and kind.lower() == 'frontend-and-server' %}
 test = [
     "coverage",
